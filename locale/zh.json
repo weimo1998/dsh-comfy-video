@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "本地 AI 视频生产线",
+    "description": "在 DSH 侧边栏「视频生产线」面板与 Agent 中统一调度本机 ComfyUI（24 个工作流模板，含 H3/HyperFlow/Wan/LTX 图生视频与文生视频、种子 VR 超分、RIFE 插帧、Ideogram 文生图、ACE-Step 配乐、Pixal3D/TRELLIS.2/Hunyuan3D 等 3D 建模）以及可选的外部软件（Premiere Pro、After Effects、Photoshop、剪映、Cinema 4D、Blender、Unreal Engine）和本地 TTS/ASR，覆盖自动 /grilling 结果细节确认、分镜/终剪审片、项目管理、成片交付与 GPU 串行锁。需自行安装 ComfyUI、模型与所需软件，模型和软件许可不随插件分发；全部处理在本机完成（Edge TTS 除外）。",
+    "detail": "docs/DETAIL.zh.md"
+  }
+}

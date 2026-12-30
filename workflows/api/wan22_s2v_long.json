@@ -1,0 +1,373 @@
+{
+  "37": {
+    "class_type": "UNETLoader",
+    "inputs": {
+      "unet_name": "wan2.2_s2v_14B_fp8_scaled.safetensors",
+      "weight_dtype": "default"
+    }
+  },
+  "107": {
+    "class_type": "LoraLoaderModelOnly",
+    "inputs": {
+      "model": [
+        "37",
+        0
+      ],
+      "lora_name": "wan2.2_t2v_lightx2v_4steps_lora_v1.1_high_noise.safetensors",
+      "strength_model": 1.0
+    }
+  },
+  "54": {
+    "class_type": "ModelSamplingSD3",
+    "inputs": {
+      "model": [
+        "107",
+        0
+      ],
+      "shift": 8
+    }
+  },
+  "38": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+      "clip_name": "umt5_xxl_fp8_e4m3fn_scaled.safetensors",
+      "type": "wan",
+      "device": "default"
+    }
+  },
+  "6": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "text": "A young man with glasses and a red sweater is speaking warmly to the camera, smiling naturally with lively facial expressions and gentle head movements, looking at the viewer.",
+      "clip": [
+        "38",
+        0
+      ]
+    }
+  },
+  "7": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "text": "色调艳丽，过曝，静态，细节模糊不清，字幕，风格，作品，画作，画面，静止，整体发灰，最差质量，低质量，JPEG压缩残留，丑陋的，残缺的，多余的手指，画得不好的手部，画得不好的脸部，畸形的，毁容的，形态畸形的肢体，手指融合，静止不动的画面，杂乱的背景，三条腿，背景人很多，倒着走",
+      "clip": [
+        "38",
+        0
+      ]
+    }
+  },
+  "39": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "wan_2.1_vae.safetensors"
+    }
+  },
+  "57": {
+    "class_type": "AudioEncoderLoader",
+    "inputs": {
+      "audio_encoder_name": "wav2vec2_large_english_fp16.safetensors"
+    }
+  },
+  "58": {
+    "class_type": "LoadAudio",
+    "inputs": {
+      "audio": "extra_wf_s2v_speech_en_4s81.wav"
+    }
+  },
+  "56": {
+    "class_type": "AudioEncoderEncode",
+    "inputs": {
+      "audio_encoder": [
+        "57",
+        0
+      ],
+      "audio": [
+        "58",
+        0
+      ]
+    }
+  },
+  "52": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "extra_wf_s2v_ref_480.png"
+    }
+  },
+  "93": {
+    "class_type": "WanSoundImageToVideo",
+    "inputs": {
+      "positive": [
+        "6",
+        0
+      ],
+      "negative": [
+        "7",
+        0
+      ],
+      "vae": [
+        "39",
+        0
+      ],
+      "width": 640,
+      "height": 640,
+      "length": 77,
+      "batch_size": 1,
+      "audio_encoder_output": [
+        "56",
+        0
+      ],
+      "ref_image": [
+        "52",
+        0
+      ]
+    }
+  },
+  "3": {
+    "class_type": "KSampler",
+    "inputs": {
+      "model": [
+        "54",
+        0
+      ],
+      "seed": 20,
+      "steps": 4,
+      "cfg": 1.0,
+      "sampler_name": "uni_pc",
+      "scheduler": "simple",
+      "positive": [
+        "93",
+        0
+      ],
+      "negative": [
+        "93",
+        1
+      ],
+      "latent_image": [
+        "93",
+        2
+      ],
+      "denoise": 1.0
+    }
+  },
+  "79_ext": {
+    "class_type": "WanSoundImageToVideoExtend",
+    "inputs": {
+      "positive": [
+        "6",
+        0
+      ],
+      "negative": [
+        "7",
+        0
+      ],
+      "vae": [
+        "39",
+        0
+      ],
+      "length": 77,
+      "video_latent": [
+        "3",
+        0
+      ],
+      "audio_encoder_output": [
+        "56",
+        0
+      ],
+      "ref_image": [
+        "52",
+        0
+      ]
+    }
+  },
+  "79_ks": {
+    "class_type": "KSampler",
+    "inputs": {
+      "model": [
+        "54",
+        0
+      ],
+      "seed": 1,
+      "steps": 4,
+      "cfg": 1.0,
+      "sampler_name": "uni_pc",
+      "scheduler": "simple",
+      "positive": [
+        "79_ext",
+        0
+      ],
+      "negative": [
+        "79_ext",
+        1
+      ],
+      "latent_image": [
+        "79_ext",
+        2
+      ],
+      "denoise": 1.0
+    }
+  },
+  "79_concat": {
+    "class_type": "LatentConcat",
+    "inputs": {
+      "samples1": [
+        "3",
+        0
+      ],
+      "samples2": [
+        "79_ks",
+        0
+      ],
+      "dim": "t"
+    }
+  },
+  "85_ext": {
+    "class_type": "WanSoundImageToVideoExtend",
+    "inputs": {
+      "positive": [
+        "6",
+        0
+      ],
+      "negative": [
+        "7",
+        0
+      ],
+      "vae": [
+        "39",
+        0
+      ],
+      "length": 77,
+      "video_latent": [
+        "79_concat",
+        0
+      ],
+      "audio_encoder_output": [
+        "56",
+        0
+      ],
+      "ref_image": [
+        "52",
+        0
+      ]
+    }
+  },
+  "85_ks": {
+    "class_type": "KSampler",
+    "inputs": {
+      "model": [
+        "54",
+        0
+      ],
+      "seed": 250,
+      "steps": 4,
+      "cfg": 1.0,
+      "sampler_name": "uni_pc",
+      "scheduler": "simple",
+      "positive": [
+        "85_ext",
+        0
+      ],
+      "negative": [
+        "85_ext",
+        1
+      ],
+      "latent_image": [
+        "85_ext",
+        2
+      ],
+      "denoise": 1.0
+    }
+  },
+  "85_concat": {
+    "class_type": "LatentConcat",
+    "inputs": {
+      "samples1": [
+        "79_concat",
+        0
+      ],
+      "samples2": [
+        "85_ks",
+        0
+      ],
+      "dim": "t"
+    }
+  },
+  "94": {
+    "class_type": "LatentCut",
+    "inputs": {
+      "samples": [
+        "85_concat",
+        0
+      ],
+      "dim": "t",
+      "index": 0,
+      "amount": 1
+    }
+  },
+  "95": {
+    "class_type": "LatentConcat",
+    "inputs": {
+      "samples1": [
+        "94",
+        0
+      ],
+      "samples2": [
+        "85_concat",
+        0
+      ],
+      "dim": "t"
+    }
+  },
+  "80": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": [
+        "95",
+        0
+      ],
+      "vae": [
+        "39",
+        0
+      ]
+    }
+  },
+  "96": {
+    "class_type": "ImageFromBatch",
+    "inputs": {
+      "image": [
+        "80",
+        0
+      ],
+      "batch_index": 3,
+      "length": 4096
+    }
+  },
+  "82": {
+    "class_type": "CreateVideo",
+    "inputs": {
+      "images": [
+        "96",
+        0
+      ],
+      "fps": 16,
+      "audio": [
+        "58",
+        0
+      ],
+      "bit_depth": "auto",
+      "color_space": "sRGB",
+      "chroma_subsampling": "auto",
+      "codec": "none"
+    }
+  },
+  "113": {
+    "class_type": "SaveVideo",
+    "inputs": {
+      "video": [
+        "82",
+        0
+      ],
+      "filename_prefix": "video/extra_wf/wan22_s2v_3chunk_4step",
+      "format": "mp4",
+      "codec": "auto"
+    }
+  }
+}

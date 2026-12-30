@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Local AI Video Studio",
+    "description": "A local video production line for the DSH sidebar panel and agents: orchestrates ComfyUI (24 workflow templates covering H3/HyperFlow/Wan/LTX text/image-to-video, SeedVR2 upscaling, RIFE interpolation, Ideogram text-to-image, ACE-Step music, and 3D generation with Pixal3D, TRELLIS.2, Hunyuan3D and more), optional external apps (Premiere Pro, After Effects, Photoshop, Jianying, Cinema 4D, Blender, Unreal Engine) and local TTS/ASR. Includes automatic /grilling result-detail confirmation, storyboard and final-cut review gates, project management, delivery and a GPU serial lock. ComfyUI, model weights and external apps are not bundled and keep their own licenses; all processing is local except Edge TTS.",
+    "detail": "docs/DETAIL.md"
+  }
+}

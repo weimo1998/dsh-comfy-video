@@ -1,0 +1,190 @@
+{
+ "prompt": {
+  "10": {
+   "class_type": "VAELoader",
+   "inputs": {
+    "vae_name": "hunyuanvideo15_vae_fp16.safetensors"
+   }
+  },
+  "101": {
+   "class_type": "CreateVideo",
+   "inputs": {
+    "images": [
+     "8",
+     0
+    ],
+    "fps": 24
+   }
+  },
+  "102": {
+   "class_type": "SaveVideo",
+   "inputs": {
+    "video": [
+     "101",
+     0
+    ],
+    "filename_prefix": "video/hunyuan_video_1.5",
+    "format": "auto",
+    "codec": "h264"
+   }
+  },
+  "11": {
+   "class_type": "DualCLIPLoader",
+   "inputs": {
+    "clip_name1": "qwen_2.5_vl_7b_fp8_scaled.safetensors",
+    "clip_name2": "byt5_small_glyphxl_fp16.safetensors",
+    "type": "hunyuan_video_15",
+    "device": "default"
+   }
+  },
+  "12": {
+   "class_type": "UNETLoader",
+   "inputs": {
+    "unet_name": "hunyuanvideo1.5_720p_t2v_fp16.safetensors",
+    "weight_dtype": "default"
+   }
+  },
+  "124": {
+   "class_type": "EmptyHunyuanVideo15Latent",
+   "inputs": {
+    "width": 1280,
+    "height": 720,
+    "length": 121,
+    "batch_size": 1
+   }
+  },
+  "127": {
+   "class_type": "SamplerCustomAdvanced",
+   "inputs": {
+    "noise": [
+     "129",
+     0
+    ],
+    "guider": [
+     "131",
+     0
+    ],
+    "sampler": [
+     "130",
+     0
+    ],
+    "sigmas": [
+     "128",
+     0
+    ],
+    "latent_image": [
+     "124",
+     0
+    ]
+   }
+  },
+  "128": {
+   "class_type": "BasicScheduler",
+   "inputs": {
+    "model": [
+     "12",
+     0
+    ],
+    "scheduler": "simple",
+    "steps": 20,
+    "denoise": 1
+   }
+  },
+  "129": {
+   "class_type": "RandomNoise",
+   "inputs": {
+    "noise_seed": 887963123424675
+   }
+  },
+  "130": {
+   "class_type": "KSamplerSelect",
+   "inputs": {
+    "sampler_name": "euler"
+   }
+  },
+  "131": {
+   "class_type": "CFGGuider",
+   "inputs": {
+    "model": [
+     "132",
+     0
+    ],
+    "positive": [
+     "44",
+     0
+    ],
+    "negative": [
+     "93",
+     0
+    ],
+    "cfg": 6
+   }
+  },
+  "132": {
+   "class_type": "ModelSamplingSD3",
+   "inputs": {
+    "model": [
+     "12",
+     0
+    ],
+    "shift": 7
+   }
+  },
+  "44": {
+   "class_type": "CLIPTextEncode",
+   "inputs": {
+    "text": "A paper airplane released from the top of a skyscraper, gliding through urban canyons, crossing traffic, flying over streets, spiraling upward between buildings. The camera follows the paper airplane's perspective, shooting cityscape in first-person POV, finally flying toward the sunset, disappearing in golden light. Creative camera movement, free perspective, dreamlike colors.",
+    "clip": [
+     "11",
+     0
+    ]
+   }
+  },
+  "8": {
+   "class_type": "VAEDecode",
+   "inputs": {
+    "samples": [
+     "127",
+     0
+    ],
+    "vae": [
+     "10",
+     0
+    ]
+   }
+  },
+  "93": {
+   "class_type": "CLIPTextEncode",
+   "inputs": {
+    "text": "",
+    "clip": [
+     "11",
+     0
+    ]
+   }
+  }
+ },
+ "warnings": [
+  "node 105 (EasyCache) is muted/bypassed (mode=4) and skipped",
+  "node 108 (LatentUpscaleModelLoader) is muted/bypassed (mode=4) and skipped",
+  "node 109 (HunyuanVideo15LatentUpscaleWithModel) is muted/bypassed (mode=4) and skipped",
+  "node 111 (UNETLoader) is muted/bypassed (mode=4) and skipped",
+  "node 112 (VAEDecodeTiled) is muted/bypassed (mode=4) and skipped",
+  "node 113 (HunyuanVideo15SuperResolution) is muted/bypassed (mode=4) and skipped",
+  "node 114 (CreateVideo) is muted/bypassed (mode=4) and skipped",
+  "node 116 (EasyCache) is muted/bypassed (mode=4) and skipped",
+  "node 117 (VAEDecode) is muted/bypassed (mode=4) and skipped",
+  "node 118 (SaveVideo) is muted/bypassed (mode=4) and skipped",
+  "node 120 (VAEDecodeTiled) is muted/bypassed (mode=4) and skipped",
+  "node 133 (RandomNoise) is muted/bypassed (mode=4) and skipped",
+  "node 134 (KSamplerSelect) is muted/bypassed (mode=4) and skipped",
+  "node 135 (ModelSamplingSD3) is muted/bypassed (mode=4) and skipped",
+  "node 136 (BasicScheduler) is muted/bypassed (mode=4) and skipped",
+  "node 137 (SplitSigmas) is muted/bypassed (mode=4) and skipped",
+  "node 139 (DisableNoise) is muted/bypassed (mode=4) and skipped",
+  "node 140 (SamplerCustomAdvanced) is muted/bypassed (mode=4) and skipped",
+  "node 141 (SamplerCustomAdvanced) is muted/bypassed (mode=4) and skipped",
+  "node 142 (CFGGuider) is muted/bypassed (mode=4) and skipped",
+  "node 143 (CFGGuider) is muted/bypassed (mode=4) and skipped"
+ ]
+}

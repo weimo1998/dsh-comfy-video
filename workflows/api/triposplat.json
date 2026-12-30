@@ -1,0 +1,213 @@
+{
+  "1": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "fox_figurine_white_bg.png"
+    }
+  },
+  "2": {
+    "class_type": "LoadBackgroundRemovalModel",
+    "inputs": {
+      "bg_removal_name": "birefnet.safetensors"
+    }
+  },
+  "3": {
+    "class_type": "RemoveBackground",
+    "inputs": {
+      "bg_removal_model": [
+        "2",
+        0
+      ],
+      "image": [
+        "1",
+        0
+      ],
+      "resolution": 1024
+    }
+  },
+  "4": {
+    "class_type": "InvertMask",
+    "inputs": {
+      "mask": [
+        "3",
+        0
+      ]
+    }
+  },
+  "5": {
+    "class_type": "JoinImageWithAlpha",
+    "inputs": {
+      "image": [
+        "1",
+        0
+      ],
+      "alpha": [
+        "4",
+        0
+      ]
+    }
+  },
+  "6": {
+    "class_type": "CLIPVisionLoader",
+    "inputs": {
+      "clip_name": "dino_v3_vit_h.safetensors"
+    }
+  },
+  "7": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "flux2-vae.safetensors"
+    }
+  },
+  "8": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "triposplat_vae_decoder_fp16.safetensors"
+    }
+  },
+  "9": {
+    "class_type": "UNETLoader",
+    "inputs": {
+      "unet_name": "triposplat_fp16.safetensors",
+      "weight_dtype": "default"
+    }
+  },
+  "10": {
+    "class_type": "TripoSplatSamplingPreview",
+    "inputs": {
+      "model": [
+        "9",
+        0
+      ],
+      "vae": [
+        "8",
+        0
+      ],
+      "octree_level": 5,
+      "num_gaussians": 16384,
+      "yaw": 90.0,
+      "pitch": 15.0,
+      "point_size": 2
+    }
+  },
+  "11": {
+    "class_type": "TripoSplatPreprocessImage",
+    "inputs": {
+      "image": [
+        "5",
+        0
+      ],
+      "mask": [
+        "3",
+        0
+      ],
+      "erode_radius": 1,
+      "size": 1024
+    }
+  },
+  "12": {
+    "class_type": "TripoSplatConditioning",
+    "inputs": {
+      "clip_vision": [
+        "6",
+        0
+      ],
+      "vae": [
+        "7",
+        0
+      ],
+      "image": [
+        "11",
+        0
+      ]
+    }
+  },
+  "13": {
+    "class_type": "KSampler",
+    "inputs": {
+      "model": [
+        "10",
+        0
+      ],
+      "positive": [
+        "12",
+        0
+      ],
+      "negative": [
+        "12",
+        1
+      ],
+      "latent_image": [
+        "12",
+        2
+      ],
+      "seed": 46,
+      "steps": 20,
+      "cfg": 3.0,
+      "sampler_name": "dpmpp_2m",
+      "scheduler": "simple",
+      "denoise": 1.0
+    }
+  },
+  "14": {
+    "class_type": "VAEDecodeTripoSplat",
+    "inputs": {
+      "samples": [
+        "13",
+        0
+      ],
+      "vae": [
+        "8",
+        0
+      ],
+      "num_gaussians": 262144,
+      "seed": 790219963981395
+    }
+  },
+  "15": {
+    "class_type": "SplatToFile3D",
+    "inputs": {
+      "splat": [
+        "14",
+        0
+      ],
+      "format": "spz"
+    }
+  },
+  "16": {
+    "class_type": "SaveGLB",
+    "inputs": {
+      "mesh": [
+        "15",
+        0
+      ],
+      "filename_prefix": "3d/triposplat_fox"
+    }
+  },
+  "17": {
+    "class_type": "SplatToMesh",
+    "inputs": {
+      "splat": [
+        "14",
+        0
+      ],
+      "resolution": 384,
+      "kernel": 5,
+      "smooth": 0,
+      "level": 0.6,
+      "min_component": 500,
+      "min_opacity": 0.02,
+      "color_sharpen": 2.0
+    }
+  },
+  "18": {
+    "class_type": "SaveGLB",
+    "inputs": {
+      "mesh": [
+        "17",
+        0
+      ],
+      "filename_prefix": "3d/triposplat_fox_mesh"
+    }
+  }
+}

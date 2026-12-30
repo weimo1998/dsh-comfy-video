@@ -1,0 +1,224 @@
+{
+    "prompt":  {
+                   "18":  {
+                              "inputs":  {
+                                             "audio_vae":  [
+                                                               "4",
+                                                               0
+                                                           ],
+                                             "samples":  [
+                                                             "16",
+                                                             1
+                                                         ]
+                                         },
+                              "class_type":  "LTXVAudioVAEDecode"
+                          },
+                   "20":  {
+                              "inputs":  {
+                                             "format":  "mp4",
+                                             "filename_prefix":  "test/ltx25_t2v",
+                                             "video":  [
+                                                           "19",
+                                                           0
+                                                       ]
+                                         },
+                              "class_type":  "SaveVideo"
+                          },
+                   "4":  {
+                             "inputs":  {
+                                            "ckpt_name":  "ltx-2.5-audio-vae-bf16.safetensors"
+                                        },
+                             "class_type":  "LTXVAudioVAELoader"
+                         },
+                   "15":  {
+                              "inputs":  {
+                                             "sigmas":  [
+                                                            "13",
+                                                            0
+                                                        ],
+                                             "guider":  [
+                                                            "14",
+                                                            0
+                                                        ],
+                                             "noise":  [
+                                                           "11",
+                                                           0
+                                                       ],
+                                             "sampler":  [
+                                                             "12",
+                                                             0
+                                                         ],
+                                             "latent_image":  [
+                                                                  "10",
+                                                                  0
+                                                              ]
+                                         },
+                              "class_type":  "SamplerCustomAdvanced"
+                          },
+                   "7":  {
+                             "inputs":  {
+                                            "frame_rate":  24,
+                                            "negative":  [
+                                                             "6",
+                                                             0
+                                                         ],
+                                            "positive":  [
+                                                             "5",
+                                                             0
+                                                         ]
+                                        },
+                             "class_type":  "LTXVConditioning"
+                         },
+                   "10":  {
+                              "inputs":  {
+                                             "video_latent":  [
+                                                                  "8",
+                                                                  0
+                                                              ],
+                                             "audio_latent":  [
+                                                                  "9",
+                                                                  0
+                                                              ]
+                                         },
+                              "class_type":  "LTXVConcatAVLatent"
+                          },
+                   "12":  {
+                              "inputs":  {
+                                             "sampler_name":  "euler_ancestral"
+                                         },
+                              "class_type":  "KSamplerSelect"
+                          },
+                   "8":  {
+                             "inputs":  {
+                                            "batch_size":  1,
+                                            "width":  960,
+                                            "height":  544,
+                                            "length":  97
+                                        },
+                             "class_type":  "EmptyLTXVLatentVideo"
+                         },
+                   "3":  {
+                             "inputs":  {
+                                            "vae_name":  "ltx-2.5-video-vae-bf16.safetensors"
+                                        },
+                             "class_type":  "VAELoader"
+                         },
+                   "1":  {
+                             "inputs":  {
+                                            "weight_dtype":  "default",
+                                            "unet_name":  "ltx-2.5-22b-distilled-transformer-nvfp4.safetensors"
+                                        },
+                             "class_type":  "UNETLoader"
+                         },
+                   "5":  {
+                             "inputs":  {
+                                            "text":  "A cinematic medium shot of a young woman standing on a neon-lit Tokyo street at night, rain falling, reflections on wet asphalt, slow push-in camera movement, shallow depth of field, photorealistic",
+                                            "clip":  [
+                                                         "2",
+                                                         0
+                                                     ]
+                                        },
+                             "class_type":  "CLIPTextEncode"
+                         },
+                   "16":  {
+                              "inputs":  {
+                                             "av_latent":  [
+                                                               "15",
+                                                               0
+                                                           ]
+                                         },
+                              "class_type":  "LTXVSeparateAVLatent"
+                          },
+                   "14":  {
+                              "inputs":  {
+                                             "video_cfg":  1,
+                                             "negative":  [
+                                                              "7",
+                                                              1
+                                                          ],
+                                             "model":  [
+                                                           "1",
+                                                           0
+                                                       ],
+                                             "positive":  [
+                                                              "7",
+                                                              0
+                                                          ],
+                                             "audio_cfg":  1
+                                         },
+                              "class_type":  "LTXVDualCFGGuider"
+                          },
+                   "2":  {
+                             "inputs":  {
+                                            "clip_name":  "gemma4-12b-with-proj-ltx-2.5-comfy-int8-convrot.safetensors",
+                                            "type":  "ltxv"
+                                        },
+                             "class_type":  "CLIPLoader"
+                         },
+                   "6":  {
+                             "inputs":  {
+                                            "text":  "blurry, low quality, distorted, static, watermark, text, cartoon",
+                                            "clip":  [
+                                                         "2",
+                                                         0
+                                                     ]
+                                        },
+                             "class_type":  "CLIPTextEncode"
+                         },
+                   "19":  {
+                              "inputs":  {
+                                             "images":  [
+                                                            "17",
+                                                            0
+                                                        ],
+                                             "audio":  [
+                                                           "18",
+                                                           0
+                                                       ],
+                                             "fps":  24
+                                         },
+                              "class_type":  "CreateVideo"
+                          },
+                   "17":  {
+                              "inputs":  {
+                                             "temporal_size":  32,
+                                             "tile_size":  512,
+                                             "vae":  [
+                                                         "3",
+                                                         0
+                                                     ],
+                                             "samples":  [
+                                                             "16",
+                                                             0
+                                                         ],
+                                             "overlap":  64,
+                                             "temporal_overlap":  8
+                                         },
+                              "class_type":  "VAEDecodeTiled"
+                          },
+                   "13":  {
+                              "inputs":  {
+                                             "sigmas":  "1.0, 0.99375, 0.9875, 0.98125, 0.975, 0.909375, 0.725, 0.421875, 0.0"
+                                         },
+                              "class_type":  "ManualSigmas"
+                          },
+                   "11":  {
+                              "inputs":  {
+                                             "noise_seed":  123456
+                                         },
+                              "class_type":  "RandomNoise"
+                          },
+                   "9":  {
+                             "inputs":  {
+                                            "batch_size":  1,
+                                            "audio_vae":  [
+                                                              "4",
+                                                              0
+                                                          ],
+                                            "frames_number":  97,
+                                            "frame_rate":  24
+                                        },
+                             "class_type":  "LTXVEmptyLatentAudio"
+                         }
+               }
+}
